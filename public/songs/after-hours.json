@@ -1,0 +1,2848 @@
+{
+  "version": 1,
+  "id": "after-hours",
+  "title": "After Hours",
+  "artist": "FM-1 Originals",
+  "album": "Studio Sessions",
+  "year": 2026,
+  "bpm": 96,
+  "key": "A minor",
+  "timeSignature": [
+    4,
+    4
+  ],
+  "difficulty": "Beginner",
+  "verification": "original",
+  "sources": [
+    {
+      "title": "Original FM-1 Studio teaching arrangement"
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "bars": 4
+    },
+    {
+      "id": "verse",
+      "name": "Verse",
+      "bars": 4
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "bars": 4
+    },
+    {
+      "id": "outro",
+      "name": "Outro",
+      "bars": 4
+    }
+  ],
+  "tracks": [
+    {
+      "id": "chords",
+      "name": "Poly Keys",
+      "role": "Chords",
+      "color": "#ac90ed",
+      "sound": "Soft triangle tones with a gentle attack.",
+      "octave": 3,
+      "loopBars": 4,
+      "quantization": "1/4 note",
+      "recording": "Practice the chords part over four bars. Record a clean pass and check the loop point.",
+      "sloop": "Use the recording and loop controls documented for your installed firmware build."
+    },
+    {
+      "id": "bass",
+      "name": "Sub Bass",
+      "role": "Bass",
+      "color": "#70c6a0",
+      "sound": "Round, focused bass with a short release.",
+      "octave": 2,
+      "loopBars": 4,
+      "quantization": "1/8 note",
+      "recording": "Practice the bass part over four bars. Record a clean pass and check the loop point.",
+      "sloop": "Use the recording and loop controls documented for your installed firmware build."
+    },
+    {
+      "id": "arp",
+      "name": "Glass Arp",
+      "role": "Arpeggio",
+      "color": "#e4bb69",
+      "sound": "Short, bright notes with space between attacks.",
+      "octave": 4,
+      "loopBars": 4,
+      "quantization": "1/8 note",
+      "recording": "Practice the arpeggio part over four bars. Record a clean pass and check the loop point.",
+      "sloop": "Use the recording and loop controls documented for your installed firmware build."
+    },
+    {
+      "id": "lead",
+      "name": "Velvet Lead",
+      "role": "Lead",
+      "color": "#ee897b",
+      "sound": "A smooth lead with a rounded attack.",
+      "octave": 4,
+      "loopBars": 4,
+      "quantization": "1/8 note",
+      "recording": "Practice the lead part over four bars. Record a clean pass and check the loop point.",
+      "sloop": "Use the recording and loop controls documented for your installed firmware build."
+    },
+    {
+      "id": "drums",
+      "name": "Drum Machine",
+      "role": "Drums",
+      "color": "#78aadf",
+      "sound": "Short kick, snare and tight hats.",
+      "octave": 0,
+      "loopBars": 4,
+      "quantization": "1/16 note",
+      "recording": "Practice the drums part over four bars. Record a clean pass and check the loop point.",
+      "sloop": "Use the recording and loop controls documented for your installed firmware build."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "intro-chords",
+      "name": "Chord progression",
+      "length": 7680,
+      "notes": [],
+      "chords": [
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "pitches": [
+            45,
+            55,
+            60,
+            64
+          ],
+          "start": 0,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "pitches": [
+            53,
+            57,
+            60,
+            64
+          ],
+          "start": 1920,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "pitches": [
+            48,
+            55,
+            59,
+            64
+          ],
+          "start": 3840,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "G6",
+          "root": 7,
+          "pitches": [
+            43,
+            55,
+            59,
+            64
+          ],
+          "start": 5760,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        }
+      ],
+      "hits": []
+    },
+    {
+      "id": "intro-bass",
+      "name": "Root movement",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 33,
+          "start": 0,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 960,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 1440,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 1920,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2640,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2880,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 3360,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 3840,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4560,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4800,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 5280,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 5760,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6480,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 7200,
+          "duration": 360,
+          "velocity": 0.72
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "intro-arp",
+      "name": "Eighth-note arpeggio",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 55,
+          "start": 0,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 1200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 1440,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 1680,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 1920,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2160,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 2400,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 2640,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2880,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 3120,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 3360,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 3600,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 3840,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4080,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 4320,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 4560,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4800,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 5040,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5280,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 5520,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5760,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6000,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 6480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 7200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 7440,
+          "duration": 150,
+          "velocity": 0.58
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "intro-drums",
+      "name": "Intro groove",
+      "length": 7680,
+      "notes": [],
+      "chords": [],
+      "hits": [
+        {
+          "voice": "Kick",
+          "start": 0,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 960,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 480,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 1440,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 0,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 1920,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 2880,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 2400,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 3360,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1920,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2160,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2400,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2640,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2880,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3120,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3360,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 3840,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 4800,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 4320,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 5280,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3840,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4080,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4320,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4560,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4800,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5040,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5280,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5520,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 5760,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 6720,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 6240,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 7200,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5760,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6000,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7440,
+          "velocity": 0.45
+        }
+      ]
+    },
+    {
+      "id": "verse-chords",
+      "name": "Chord progression",
+      "length": 7680,
+      "notes": [],
+      "chords": [
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "pitches": [
+            45,
+            55,
+            60,
+            64
+          ],
+          "start": 0,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "pitches": [
+            53,
+            57,
+            60,
+            64
+          ],
+          "start": 1920,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "pitches": [
+            48,
+            55,
+            59,
+            64
+          ],
+          "start": 3840,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "G6",
+          "root": 7,
+          "pitches": [
+            43,
+            55,
+            59,
+            64
+          ],
+          "start": 5760,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        }
+      ],
+      "hits": []
+    },
+    {
+      "id": "verse-bass",
+      "name": "Root movement",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 33,
+          "start": 0,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 960,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 1440,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 1920,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2640,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2880,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 3360,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 3840,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4560,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4800,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 5280,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 5760,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6480,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 7200,
+          "duration": 360,
+          "velocity": 0.72
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "verse-arp",
+      "name": "Eighth-note arpeggio",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 55,
+          "start": 0,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 1200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 1440,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 1680,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 1920,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2160,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 2400,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 2640,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2880,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 3120,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 3360,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 3600,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 3840,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4080,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 4320,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 4560,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4800,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 5040,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5280,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 5520,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5760,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6000,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 6480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 7200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 7440,
+          "duration": 150,
+          "velocity": 0.58
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "verse-lead",
+      "name": "Lead melody",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 69,
+          "start": 0,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 72,
+          "start": 720,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 76,
+          "start": 1320,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 72,
+          "start": 1920,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 69,
+          "start": 2640,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 65,
+          "start": 3240,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 67,
+          "start": 3840,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 71,
+          "start": 4560,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 76,
+          "start": 5160,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 74,
+          "start": 5760,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 71,
+          "start": 6480,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 67,
+          "start": 7080,
+          "duration": 400,
+          "velocity": 0.76
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "verse-drums",
+      "name": "Verse groove",
+      "length": 7680,
+      "notes": [],
+      "chords": [],
+      "hits": [
+        {
+          "voice": "Kick",
+          "start": 0,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 960,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 480,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 1440,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 0,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 840,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 1800,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 1920,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 2880,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 2400,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 3360,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1920,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2160,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2400,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2640,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2880,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3120,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3360,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 2760,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 3720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 3840,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 4800,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 4320,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 5280,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3840,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4080,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4320,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4560,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4800,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5040,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5280,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5520,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 4680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 5640,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 5760,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 6720,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 6240,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 7200,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5760,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6000,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 6600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Percussion",
+          "start": 7560,
+          "velocity": 0.45
+        }
+      ]
+    },
+    {
+      "id": "chorus-chords",
+      "name": "Chord progression",
+      "length": 7680,
+      "notes": [],
+      "chords": [
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "pitches": [
+            45,
+            55,
+            60,
+            64
+          ],
+          "start": 0,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "pitches": [
+            53,
+            57,
+            60,
+            64
+          ],
+          "start": 1920,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "pitches": [
+            48,
+            55,
+            59,
+            64
+          ],
+          "start": 3840,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "G6",
+          "root": 7,
+          "pitches": [
+            43,
+            55,
+            59,
+            64
+          ],
+          "start": 5760,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        }
+      ],
+      "hits": []
+    },
+    {
+      "id": "chorus-bass",
+      "name": "Root movement",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 33,
+          "start": 0,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 960,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 1440,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 1920,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2640,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2880,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 3360,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 3840,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4560,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4800,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 5280,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 5760,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6480,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 7200,
+          "duration": 360,
+          "velocity": 0.72
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "chorus-arp",
+      "name": "Eighth-note arpeggio",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 55,
+          "start": 0,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 1200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 1440,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 1680,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 1920,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2160,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 2400,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 2640,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 2880,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 3120,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 57,
+          "start": 3360,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 60,
+          "start": 3600,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 3840,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4080,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 4320,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 4560,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 4800,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 5040,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5280,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 5520,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 5760,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6000,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6240,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 6480,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 6720,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 64,
+          "start": 6960,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 55,
+          "start": 7200,
+          "duration": 150,
+          "velocity": 0.58
+        },
+        {
+          "pitch": 59,
+          "start": 7440,
+          "duration": 150,
+          "velocity": 0.58
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "chorus-lead",
+      "name": "Lead melody",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 69,
+          "start": 0,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 72,
+          "start": 720,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 76,
+          "start": 1320,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 72,
+          "start": 1920,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 69,
+          "start": 2640,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 65,
+          "start": 3240,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 67,
+          "start": 3840,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 71,
+          "start": 4560,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 76,
+          "start": 5160,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 74,
+          "start": 5760,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 71,
+          "start": 6480,
+          "duration": 400,
+          "velocity": 0.76
+        },
+        {
+          "pitch": 67,
+          "start": 7080,
+          "duration": 400,
+          "velocity": 0.76
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "chorus-drums",
+      "name": "Chorus groove",
+      "length": 7680,
+      "notes": [],
+      "chords": [],
+      "hits": [
+        {
+          "voice": "Kick",
+          "start": 0,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 960,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 1200,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 480,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 1440,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 0,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Open hat",
+          "start": 1680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Clap",
+          "start": 1440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 1920,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 2880,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 3120,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 2400,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 3360,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1920,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2160,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2400,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2640,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2880,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3120,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3360,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Open hat",
+          "start": 3600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Clap",
+          "start": 3360,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 3840,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 4800,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 5040,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 4320,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 5280,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3840,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4080,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4320,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4560,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4800,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5040,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5280,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5520,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Open hat",
+          "start": 5520,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Clap",
+          "start": 5280,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 5760,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 6720,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 6960,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 6240,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 7200,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5760,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6000,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Open hat",
+          "start": 7440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Clap",
+          "start": 7200,
+          "velocity": 0.45
+        }
+      ]
+    },
+    {
+      "id": "outro-chords",
+      "name": "Chord progression",
+      "length": 7680,
+      "notes": [],
+      "chords": [
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "pitches": [
+            45,
+            55,
+            60,
+            64
+          ],
+          "start": 0,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "pitches": [
+            53,
+            57,
+            60,
+            64
+          ],
+          "start": 1920,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "pitches": [
+            48,
+            55,
+            59,
+            64
+          ],
+          "start": 3840,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        },
+        {
+          "symbol": "G6",
+          "root": 7,
+          "pitches": [
+            43,
+            55,
+            59,
+            64
+          ],
+          "start": 5760,
+          "duration": 1920,
+          "inversion": 0,
+          "fingering": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Play the bass note with your left little finger. Use your right thumb, index and ring fingers for the three upper notes. Hold for four beats and listen for notes that carry over into the next chord."
+        }
+      ],
+      "hits": []
+    },
+    {
+      "id": "outro-bass",
+      "name": "Root movement",
+      "length": 7680,
+      "notes": [
+        {
+          "pitch": 33,
+          "start": 0,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 960,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 33,
+          "start": 1440,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 1920,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2640,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 2880,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 41,
+          "start": 3360,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 3840,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4560,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 4800,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 36,
+          "start": 5280,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 5760,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6480,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 6720,
+          "duration": 360,
+          "velocity": 0.72
+        },
+        {
+          "pitch": 31,
+          "start": 7200,
+          "duration": 360,
+          "velocity": 0.72
+        }
+      ],
+      "chords": [],
+      "hits": []
+    },
+    {
+      "id": "outro-drums",
+      "name": "Outro groove",
+      "length": 7680,
+      "notes": [],
+      "chords": [],
+      "hits": [
+        {
+          "voice": "Kick",
+          "start": 0,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 960,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 480,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 1440,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 0,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1440,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1680,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 1920,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 2880,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 2400,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 3360,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 1920,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2160,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2400,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2640,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 2880,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3120,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3360,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3600,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 3840,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 4800,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 4320,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 5280,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 3840,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4080,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4320,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4560,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 4800,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5040,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5280,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5520,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Kick",
+          "start": 5760,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Kick",
+          "start": 6720,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 6240,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Snare",
+          "start": 7200,
+          "velocity": 0.7
+        },
+        {
+          "voice": "Closed hat",
+          "start": 5760,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6000,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6240,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6480,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6720,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 6960,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7200,
+          "velocity": 0.45
+        },
+        {
+          "voice": "Closed hat",
+          "start": 7440,
+          "velocity": 0.45
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "trackId": "chords",
+      "patternId": "intro-chords",
+      "sectionId": "intro",
+      "start": 0
+    },
+    {
+      "trackId": "bass",
+      "patternId": "intro-bass",
+      "sectionId": "intro",
+      "start": 0
+    },
+    {
+      "trackId": "arp",
+      "patternId": "intro-arp",
+      "sectionId": "intro",
+      "start": 0
+    },
+    {
+      "trackId": "drums",
+      "patternId": "intro-drums",
+      "sectionId": "intro",
+      "start": 0
+    },
+    {
+      "trackId": "chords",
+      "patternId": "verse-chords",
+      "sectionId": "verse",
+      "start": 0
+    },
+    {
+      "trackId": "bass",
+      "patternId": "verse-bass",
+      "sectionId": "verse",
+      "start": 0
+    },
+    {
+      "trackId": "arp",
+      "patternId": "verse-arp",
+      "sectionId": "verse",
+      "start": 0
+    },
+    {
+      "trackId": "lead",
+      "patternId": "verse-lead",
+      "sectionId": "verse",
+      "start": 0
+    },
+    {
+      "trackId": "drums",
+      "patternId": "verse-drums",
+      "sectionId": "verse",
+      "start": 0
+    },
+    {
+      "trackId": "chords",
+      "patternId": "chorus-chords",
+      "sectionId": "chorus",
+      "start": 0
+    },
+    {
+      "trackId": "bass",
+      "patternId": "chorus-bass",
+      "sectionId": "chorus",
+      "start": 0
+    },
+    {
+      "trackId": "arp",
+      "patternId": "chorus-arp",
+      "sectionId": "chorus",
+      "start": 0
+    },
+    {
+      "trackId": "lead",
+      "patternId": "chorus-lead",
+      "sectionId": "chorus",
+      "start": 0
+    },
+    {
+      "trackId": "drums",
+      "patternId": "chorus-drums",
+      "sectionId": "chorus",
+      "start": 0
+    },
+    {
+      "trackId": "chords",
+      "patternId": "outro-chords",
+      "sectionId": "outro",
+      "start": 0
+    },
+    {
+      "trackId": "bass",
+      "patternId": "outro-bass",
+      "sectionId": "outro",
+      "start": 0
+    },
+    {
+      "trackId": "drums",
+      "patternId": "outro-drums",
+      "sectionId": "outro",
+      "start": 0
+    }
+  ]
+}

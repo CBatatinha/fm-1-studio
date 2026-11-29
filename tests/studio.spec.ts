@@ -1,0 +1,167 @@
+import { expect, test } from '@playwright/test'
+import demo from '../public/songs/after-hours.json' with { type: 'json' }
+const nav = (page: import('@playwright/test').Page, name: string) =>
+  page.getByRole('navigation').getByRole('button', { name, exact: true })
+
+test('studio transport, loop, mixer, keyboard and views', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') process.stderr.write(message.text() + '\n')
+  })
+  await page.goto('./')
+  await expect(page.getByRole('heading', { name: 'After Hours' })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'F2', exact: true }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'F♯2', exact: true }),
+  ).toHaveClass(/black/)
+  await page.getByRole('button', { name: 'Mute Sub Bass' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Mute Sub Bass' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Next section' }).click()
+  await expect(page.locator('.time-readout b')).toHaveText('05 : 01')
+  await page.getByRole('slider', { name: 'Practice tempo' }).fill('150')
+  await page.getByRole('button', { name: 'Loop bar 5', exact: true }).click()
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: 'Pause', exact: true }),
+  ).toBeVisible()
+  await expect(page.locator('.time-readout b')).not.toHaveText('05 : 01', {
+    timeout: 3000,
+  })
+  await expect(page.locator('.time-readout b')).toHaveText('05 : 01', {
+    timeout: 3000,
+  })
+  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await page.getByRole('button', { name: 'Chords', exact: true }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Chord progression' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Next chord' }).click()
+  await expect(page.locator('.chord-card.selected')).toContainText('Fmaj7')
+  await page.getByRole('button', { name: 'Piano Roll', exact: true }).click()
+  await page.getByRole('button', { name: 'Zoom in' }).click()
+  await expect(page.locator('.roll-svg rect').count()).resolves.toBeGreaterThan(
+    1,
+  )
+  await page.getByRole('button', { name: 'Mark section practiced' }).click()
+  await expect(page.getByText('1/4 sections practiced')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('validate, preview, persist and restore a library backup', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await nav(page, 'Song Library').click()
+  await page.getByRole('button', { name: 'Import songs', exact: true }).click()
+  const input = page.getByRole('textbox', { name: 'Or paste JSON' })
+  await input.fill('{oops')
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await expect(page.getByRole('alert')).toContainText('not valid JSON')
+  await input.fill(
+    JSON.stringify({ ...demo, id: 'test-song', title: 'Practice import' }),
+  )
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Import preview · 1 song' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Import 1 song', exact: true }).click()
+  await page.getByRole('button', { name: 'Favorite Practice import' }).click()
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export library' }).click()
+  const backup = await downloadPromise
+  const backupPath = await backup.path()
+  expect(backupPath).toBeTruthy()
+  await page.reload()
+  await nav(page, 'Song Library').click()
+  await expect(
+    page.getByRole('button', { name: 'Favorite Practice import' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  const context = await page.context().browser()!.newContext()
+  const fresh = await context.newPage()
+  await fresh.goto('http://127.0.0.1:4173/')
+  await nav(fresh, 'Song Library').click()
+  await fresh.getByRole('button', { name: 'Import songs', exact: true }).click()
+  await fresh.locator('input[type=file]').setInputFiles(backupPath!)
+  await expect(
+    fresh.getByRole('heading', { name: 'Import preview · 11 songs' }),
+  ).toBeVisible()
+  await fresh.getByLabel('Matching songs').selectOption('replace')
+  await fresh
+    .getByRole('button', { name: 'Import 11 songs', exact: true })
+    .click()
+  await expect(
+    fresh.getByRole('button', { name: 'Favorite Practice import' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  await context.close()
+})
+
+test('mobile sequencer and offline PWA', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./')
+  await expect(page.getByRole('heading', { name: 'After Hours' })).toBeVisible()
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await expect
+    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
+    .toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'After Hours' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  )
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await nav(page, 'Drum Machine').click()
+  await expect(
+    page.getByRole('button', { name: 'Kick step 1', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Kick step 1', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: 'Kick step 1', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'false')
+  await page.getByRole('button', { name: 'Play pattern' }).click()
+  await expect(page.locator('.playing-step').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Stop pattern' }).click()
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await nav(page, 'Chord Explorer').click()
+  await page.getByLabel('Quality').selectOption('Minor seventh')
+  await expect(
+    page.getByRole('heading', { name: 'C minor seventh' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Hear chord' }).click()
+})
+
+test('create a playable song using the graphical editor', async ({ page }) => {
+  await page.goto('./')
+  await nav(page, 'Song Library').click()
+  await page.getByRole('button', { name: 'Create song', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Title', { exact: true }).fill('My first arrangement')
+  await dialog.getByRole('button', { name: 'Sections', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await dialog.getByLabel('Section name').fill('Intro')
+  await dialog.getByRole('button', { name: 'Tracks', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await dialog.getByLabel('Name', { exact: true }).fill('First melody')
+  await dialog.getByRole('button', { name: 'Patterns', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).last().click()
+  await dialog
+    .getByRole('combobox', { name: 'Pitch', exact: true })
+    .selectOption('64')
+  await dialog.getByRole('button', { name: 'Clips', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Save song' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'My first arrangement' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Piano Roll', exact: true }).click()
+  await expect(page.locator('.roll-svg text')).toHaveText('E4')
+})
