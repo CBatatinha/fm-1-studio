@@ -7,6 +7,7 @@ import {
   FolderUp,
   Heart,
   Music2,
+  Pencil,
   Plus,
   Search,
   Upload,
@@ -35,6 +36,7 @@ export function Library({
   songs,
   progress,
   onOpen,
+  onEdit,
   onFavorite,
   onImport,
   onCreate,
@@ -45,6 +47,7 @@ export function Library({
   songs: Song[]
   progress: Progress
   onOpen: (id: string) => void
+  onEdit: (song: Song) => void
   onFavorite: (id: string) => void
   onImport: () => void
   onCreate: () => void
@@ -54,14 +57,34 @@ export function Library({
 }) {
   const [query, setQuery] = useState('')
   const [artist, setArtist] = useState('')
+  const [genre, setGenre] = useState('')
+  const [folder, setFolder] = useState('')
+  const [showDrafts, setShowDrafts] = useState(false)
   const [difficulty, setDifficulty] = useState('')
   const [role, setRole] = useState('')
   const [status, setStatus] = useState('')
   const [bpm, setBpm] = useState('')
   const [recent, setRecent] = useState(false)
   const [drop, setDrop] = useState(false)
-  const artists = [...new Set(songs.map((s) => s.artist))].sort()
-  const result = songs
+  const visibleSongs = songs.filter(
+    (song) => showDrafts || song.verification !== 'draft',
+  )
+  const options = (field: 'artist' | 'genre' | 'folder'): [string, string][] =>
+    [
+      ...new Set(
+        visibleSongs
+          .map((song) => song[field])
+          .filter((value): value is string => Boolean(value)),
+      ),
+    ]
+      .sort((a, b) => a.localeCompare(b))
+      .map((value) => [value, value])
+  const currentFacet = (field: 'artist' | 'genre' | 'folder', value: string) =>
+    visibleSongs.some((song) => song[field] === value) ? value : ''
+  const selectedArtist = currentFacet('artist', artist)
+  const selectedGenre = currentFacet('genre', genre)
+  const selectedFolder = currentFacet('folder', folder)
+  const result = visibleSongs
     .filter((s) => {
       const data = Object.hasOwn(progress, s.id)
         ? progress[s.id]
@@ -70,11 +93,13 @@ export function Library({
         data.practiced.includes(section.id),
       ).length
       return (
-        [s.title, s.artist, s.album]
+        [s.title, s.artist, s.album, s.genre, s.folder]
           .join(' ')
           .toLowerCase()
           .includes(query.trim().toLowerCase()) &&
-        (!artist || s.artist === artist) &&
+        (!selectedArtist || s.artist === selectedArtist) &&
+        (!selectedGenre || s.genre === selectedGenre) &&
+        (!selectedFolder || s.folder === selectedFolder) &&
         (!difficulty || s.difficulty === difficulty) &&
         (!role || s.tracks.some((t) => t.role === role)) &&
         (!recent || data.last) &&
@@ -197,12 +222,11 @@ export function Library({
               />
             </span>
           </label>
-          {filter(
-            'Artist',
-            artist,
-            setArtist,
-            artists.map((a) => [a, a]),
-          )}
+          {filter('Artist', selectedArtist, setArtist, options('artist'))}
+          {filter('Genre', selectedGenre, setGenre, options('genre'))}
+          {filter('Folder', selectedFolder, setFolder, options('folder'))}
+        </div>
+        <div className="filters">
           {filter(
             'Difficulty',
             difficulty,
@@ -226,6 +250,21 @@ export function Library({
             ['started', 'In progress'],
             ['complete', 'Complete'],
           ])}
+          {songs.some((song) => song.verification === 'draft') && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={showDrafts}
+                onChange={(e) => {
+                  setShowDrafts(e.target.checked)
+                  setArtist('')
+                  setGenre('')
+                  setFolder('')
+                }}
+              />
+              Show drafts
+            </label>
+          )}
         </div>
         <div className="library-grid">
           {result.map((s) => {
@@ -243,19 +282,28 @@ export function Library({
                       ? 'Original demo'
                       : s.verification}
                   </span>
-                  <button
-                    className={
-                      'icon-button ' + (data.favorite ? 'favorite' : '')
-                    }
-                    aria-pressed={data.favorite}
-                    aria-label={'Favorite ' + s.title}
-                    onClick={() => onFavorite(s.id)}
-                  >
-                    <Heart
-                      size={18}
-                      fill={data.favorite ? 'currentColor' : 'none'}
-                    />
-                  </button>
+                  <div className="button-group">
+                    <button
+                      className="icon-button"
+                      aria-label={'Edit ' + s.title}
+                      onClick={() => onEdit(s)}
+                    >
+                      <Pencil size={15} />
+                    </button>
+                    <button
+                      className={
+                        'icon-button ' + (data.favorite ? 'favorite' : '')
+                      }
+                      aria-pressed={data.favorite}
+                      aria-label={'Favorite ' + s.title}
+                      onClick={() => onFavorite(s.id)}
+                    >
+                      <Heart
+                        size={18}
+                        fill={data.favorite ? 'currentColor' : 'none'}
+                      />
+                    </button>
+                  </div>
                 </div>
                 {s.artwork && (
                   <img
@@ -271,6 +319,12 @@ export function Library({
                 </button>
                 <p>{s.artist}</p>
                 <small>{[s.album, s.year].filter(Boolean).join(' · ')}</small>
+                {(s.genre || s.folder) && (
+                  <div className="library-tags">
+                    {s.genre && <span>{s.genre}</span>}
+                    {s.folder && <span>Folder · {s.folder}</span>}
+                  </div>
+                )}
                 <div className="library-meta">
                   {s.sections.length
                     ? [s.bpm + ' BPM', s.key, s.difficulty]

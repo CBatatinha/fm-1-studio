@@ -19,6 +19,16 @@
       "type": "string",
       "minLength": 1
     },
+    "genre": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "folder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
     "album": {
       "type": "string"
     },

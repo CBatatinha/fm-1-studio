@@ -6,6 +6,8 @@ Use the [JSON Schema](song-schema.json) for field types and [After Hours](song-t
 
 Every song has a stable ID made with letters, numbers, underscores or hyphens. `verification` is `original`, `verified`, `partial` or `draft`. List source titles and optional URLs and notes under `sources`. Use `uncertainty` for missing information and unverified editing defaults. An editable metadata-only draft can use empty arrays for sections, tracks, patterns and clips. BPM and meter are required editing defaults in that case. Add optional artwork with a local, inline or remote image URL. Remote images may be unavailable offline.
 
+Use optional `genre` and `folder` text fields to organize songs. A folder label groups songs with the same name, for example `Setlist` or `Organ Practice`. Edit labels from a song card or include them in imported JSON. Older version-1 exports can omit these fields. Draft songs are hidden by default and remain available through **Show drafts**. Library backups preserve draft songs and organization labels.
+
 ## Timing
 
 A quarter note is 480 ticks. An eighth note is 240 and a sixteenth note is 120. A bar spans the numerator times 1920 divided by the denominator. In 4/4, the second bar starts at tick 1920. All clip starts are relative to the first tick of their section. All note, chord and drum starts are relative to the first tick of their pattern. A pattern can be reused on different clips. Tempo changes affect elapsed seconds and preserve pitch and tick positions.

@@ -1134,7 +1134,7 @@ main {
 }
 .filters {
   display: grid;
-  grid-template-columns: minmax(148px, 2fr) repeat(5, minmax(90px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 13px 0;
 }
@@ -1405,9 +1405,6 @@ dialog::backdrop {
   .sidebar {
     padding-inline: 9px;
   }
-  .filters {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 @media (max-width: 760px) {
   .shell {
@@ -1525,4 +1522,24 @@ dialog::backdrop {
 }
 .drum-swing {
   margin-inline-start: 12px;
+}
+
+.filters .check {
+  flex-direction: row;
+  align-self: end;
+  min-height: 38px;
+}
+.library-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.library-tags span {
+  background: #2b292e;
+  border-radius: 4px;
+  color: #d7c8bf;
+  padding: 3px 6px;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
 }

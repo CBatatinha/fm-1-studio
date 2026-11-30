@@ -84,7 +84,7 @@ test('validate, preview, persist and restore a library backup', async ({
   ).toHaveAttribute('aria-pressed', 'true')
   const context = await page.context().browser()!.newContext()
   const fresh = await context.newPage()
-  await fresh.goto('http://127.0.0.1:4173/')
+  await fresh.goto(page.url())
   await nav(fresh, 'Song Library').click()
   await fresh.getByRole('button', { name: 'Import songs', exact: true }).click()
   await fresh.locator('input[type=file]').setInputFiles(backupPath!)
@@ -164,4 +164,45 @@ test('create a playable song using the graphical editor', async ({ page }) => {
   ).toBeVisible()
   await page.getByRole('button', { name: 'Piano Roll', exact: true }).click()
   await expect(page.locator('.roll-svg text')).toHaveText('E4')
+})
+
+test('hide drafts by default and filter saved organization labels', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await nav(page, 'Song Library').click()
+  const library = page.locator('.library-grid')
+  const draft = library.getByRole('button', { name: 'The Look', exact: true })
+  await expect(draft).toHaveCount(0)
+  await page.getByRole('checkbox', { name: 'Show drafts' }).check()
+  await expect(draft).toBeVisible()
+  await page.getByRole('checkbox', { name: 'Show drafts' }).uncheck()
+  await expect(draft).toHaveCount(0)
+
+  await library.getByRole('button', { name: 'Edit After Hours' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog
+    .getByRole('textbox', { name: 'Genre', exact: true })
+    .fill('Synth pop')
+  await dialog
+    .getByRole('textbox', { name: 'Folder', exact: true })
+    .fill('Practice set')
+  await dialog.getByRole('button', { name: 'Save song' }).click()
+  await expect(library.getByText('Folder · Practice set')).toBeVisible()
+
+  await page.reload()
+  await nav(page, 'Song Library').click()
+  await page
+    .getByRole('combobox', { name: 'Artist', exact: true })
+    .selectOption('FM-1 Originals')
+  await page
+    .getByRole('combobox', { name: 'Genre', exact: true })
+    .selectOption('Synth pop')
+  await page
+    .getByRole('combobox', { name: 'Folder', exact: true })
+    .selectOption('Practice set')
+  await expect(library.locator('article')).toHaveCount(1)
+  await expect(
+    library.getByRole('button', { name: 'After Hours', exact: true }),
+  ).toBeVisible()
 })

@@ -137,7 +137,11 @@ export function Editor({
   const selectOptions = (items: { id: string; name: string }[]) =>
     items.map((x) => ({ value: x.id, name: x.name }))
   const save = () => {
-    const result = songSchema.safeParse(song)
+    const result = songSchema.safeParse({
+      ...song,
+      genre: song.genre?.trim() || undefined,
+      folder: song.folder?.trim() || undefined,
+    })
     if (!result.success) {
       setErrors(messages(result.error.issues))
       return
@@ -170,6 +174,16 @@ export function Editor({
                 label="Artist"
                 value={song.artist}
                 onChange={(artist) => change({ artist })}
+              />
+              <Field
+                label="Genre"
+                value={song.genre ?? ''}
+                onChange={(genre) => change({ genre: editable(genre) })}
+              />
+              <Field
+                label="Folder"
+                value={song.folder ?? ''}
+                onChange={(folder) => change({ folder: editable(folder) })}
               />
               <Field
                 label="Album"

@@ -56,6 +56,8 @@ export const songShape = z.object({
   id,
   title: label,
   artist: label,
+  genre: label.max(80).optional(),
+  folder: label.max(80).optional(),
   album: z.string().optional(),
   year: tick.min(1).max(9999).optional(),
   bpm: z.number().min(30).max(300),

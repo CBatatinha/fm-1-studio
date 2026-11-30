@@ -329,6 +329,7 @@ export function App() {
               songs={data.songs}
               progress={data.progress}
               onOpen={open}
+              onEdit={(song) => setDialog({ type: 'edit', song })}
               onFavorite={(songId) =>
                 progress(songId, (p) => ({ ...p, favorite: !p.favorite }))
               }
@@ -361,10 +362,13 @@ export function App() {
               initial={dialog.song}
               onCancel={() => setDialog(undefined)}
               onSave={(value) => {
+                const editingFromLibrary =
+                  page === 'library' &&
+                  data.songs.some((song) => song.id === value.id)
                 saveSong(value)
                 setDialog(undefined)
                 setToast('Song saved.')
-                open(value.id)
+                if (!editingFromLibrary) open(value.id)
               }}
             />
           ) : (
