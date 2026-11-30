@@ -27,10 +27,15 @@ export function arrangement(song: Song) {
   })
   const events: Event[] = []
   const chords: (Chord & { track: string })[] = []
+  const sectionIndex = new Map(sections.map((section) => [section.id, section]))
+  const trackIndex = new Map(song.tracks.map((track) => [track.id, track]))
+  const patternIndex = new Map(
+    song.patterns.map((pattern) => [pattern.id, pattern]),
+  )
   const clips = song.clips.flatMap((clip) => {
-    const section = sections.find((s) => s.id === clip.sectionId)
-    const track = song.tracks.find((t) => t.id === clip.trackId)
-    const pattern = song.patterns.find((p) => p.id === clip.patternId)
+    const section = sectionIndex.get(clip.sectionId)
+    const track = trackIndex.get(clip.trackId)
+    const pattern = patternIndex.get(clip.patternId)
     if (!section || !track || !pattern) return []
     const start = section.start + clip.start
     const shared = { track: track.id, role: track.role }

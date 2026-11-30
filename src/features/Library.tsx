@@ -4,6 +4,7 @@ import {
   Clock3,
   Code2,
   FileJson,
+  FileMusic,
   FolderUp,
   Heart,
   Music2,
@@ -39,6 +40,7 @@ export function Library({
   onEdit,
   onFavorite,
   onImport,
+  onMidi,
   onCreate,
   onExport,
   onFile,
@@ -50,6 +52,7 @@ export function Library({
   onEdit: (song: Song) => void
   onFavorite: (id: string) => void
   onImport: () => void
+  onMidi: (file?: File) => void
   onCreate: () => void
   onExport: () => void
   onFile: (text: string) => void
@@ -175,7 +178,8 @@ export function Library({
         e.preventDefault()
         setDrop(false)
         const file = e.dataTransfer.files[0]
-        if (file)
+        if (file && /\.midi?$/i.test(file.name)) onMidi(file)
+        else if (file)
           void file
             .text()
             .then(onFile)
@@ -194,6 +198,9 @@ export function Library({
           <div className="button-group">
             <button className="button accent" onClick={onImport}>
               <FolderUp size={16} /> Import songs
+            </button>
+            <button className="button" onClick={() => onMidi()}>
+              <FileMusic size={16} /> Import MIDI
             </button>
             <button className="button" onClick={onCreate}>
               <Plus size={16} /> Create song

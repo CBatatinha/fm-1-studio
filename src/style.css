@@ -1543,3 +1543,216 @@ dialog::backdrop {
   font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
+
+.midi-workspace .page-title {
+  margin-bottom: 18px;
+}
+.midi-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-style: dashed;
+}
+.midi-upload-copy {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.midi-upload-copy svg,
+.midi-table svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.midi-upload-copy small,
+.midi-table small {
+  display: block;
+}
+.midi-file-label,
+.midi-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+.midi-file-label input {
+  max-width: 100%;
+}
+.midi-layout {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.midi-layout details summary {
+  cursor: pointer;
+}
+.midi-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.midi-summary span {
+  padding: 9px 11px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.midi-summary b {
+  color: #f3e6dd;
+  font-family: var(--mono);
+  font-size: 1rem;
+  display: block;
+}
+.midi-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.midi-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+.midi-table th,
+.midi-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.midi-table th {
+  white-space: nowrap;
+  background: #242327;
+  color: #d9d0ca;
+  font-weight: 600;
+}
+.midi-table tr:last-child td {
+  border-bottom: 0;
+}
+.midi-track-link {
+  text-align: left;
+  color: #f4ae8b;
+}
+.midi-track-link[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.midi-list {
+  display: grid;
+  gap: 5px;
+  padding: 9px 10px 9px 27px;
+}
+ul.midi-list {
+  list-style: disc;
+}
+ol.midi-list {
+  list-style: decimal;
+}
+.midi-list li button {
+  margin-inline-start: 8px;
+}
+.midi-control-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.84rem;
+}
+.midi-control-row label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.midi-control-row select,
+.midi-control-row input {
+  max-width: min(210px, 100%);
+}
+.midi-mixer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 8px;
+}
+.midi-mixer input {
+  width: 100%;
+}
+.midi-mixer .button-group {
+  margin: 7px 0;
+}
+.midi-mixer .button {
+  flex: 1;
+  font-size: 0.72rem;
+}
+.midi-grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: grab;
+}
+.midi-spaced,
+.midi-keyboard .keyboard-scroll {
+  margin-top: 10px;
+}
+.midi-chords {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.midi-lanes {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: #19181b;
+  background-image: linear-gradient(
+    90deg,
+    transparent calc(100% - 1px),
+    #302d34 calc(100% - 1px)
+  );
+  margin: 8px 0;
+}
+.midi-lane {
+  position: relative;
+  min-height: 31px;
+  border-bottom: 1px solid #2f2a32;
+}
+.midi-lane:last-child {
+  border-bottom: 0;
+}
+.midi-clip {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  background: #322b37;
+  color: #f2dcd0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.73rem;
+  padding: 2px 5px;
+}
+.midi-clip:active {
+  cursor: grabbing;
+}
+.midi-json {
+  white-space: pre;
+  max-height: 340px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #17171b;
+  font-size: 0.76rem;
+}
+.midi-next {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}

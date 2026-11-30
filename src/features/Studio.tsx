@@ -1167,7 +1167,7 @@ export function Studio({
   )
 }
 
-function PianoRoll({
+export function PianoRoll({
   events,
   barTicks,
   beatTicks,
@@ -1189,8 +1189,8 @@ function PianoRoll({
   color: string
 }) {
   if (!events.length) return <p>No pitched notes for this track.</p>
-  const lower = Math.min(...events.map((e) => e.pitch!)),
-    upper = Math.max(...events.map((e) => e.pitch!))
+  const lower = events.reduce((low, e) => Math.min(low, e.pitch!), 127)
+  const upper = events.reduce((high, e) => Math.max(high, e.pitch!), 0)
   const pitches = Array.from({ length: upper - lower + 1 }, (_, i) => upper - i)
   const pxPerTick = (88 * zoom) / barTicks
   const width = length * pxPerTick
@@ -1199,7 +1199,7 @@ function PianoRoll({
     <div className="roll-scroll">
       <div style={{ width: width + 48 }}>
         <div className="roll-ruler">
-          {Array.from({ length: length / barTicks }, (_, i) => (
+          {Array.from({ length: Math.ceil(length / barTicks) }, (_, i) => (
             <button
               className={i === barLoop ? 'enabled' : ''}
               key={i}
@@ -1294,13 +1294,6 @@ function StudioDrums({
         p.id === clip.pattern.id ? { ...p, ...fields } : p,
       ),
     })
-  if (song.timeSignature.join('/') !== '4/4')
-    return (
-      <p>
-        The step editor uses a 4/4 grid. Edit this pattern’s individual hits in
-        the song editor.
-      </p>
-    )
   return (
     <>
       <label className="inline-field">
@@ -1328,6 +1321,7 @@ function StudioDrums({
       <DrumGrid
         key={clip.pattern.id}
         hits={clip.pattern.hits}
+        timeSignature={song.timeSignature}
         length={clip.pattern.length}
         tick={playing && liveSection === section ? tick - clip.start : -1}
         onChange={(hits) => update({ hits })}

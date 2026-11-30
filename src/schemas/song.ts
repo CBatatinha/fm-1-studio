@@ -131,10 +131,17 @@ export const songSchema = songShape.superRefine((song, ctx) => {
         )
     })
   })
+  const patterns = new Map(
+    song.patterns.map((pattern) => [pattern.id, pattern]),
+  )
+  const sections = new Map(
+    song.sections.map((section) => [section.id, section]),
+  )
+  const trackIds = new Set(song.tracks.map((track) => track.id))
   song.clips.forEach((clip, i) => {
-    const pattern = song.patterns.find((p) => p.id === clip.patternId)
-    const section = song.sections.find((s) => s.id === clip.sectionId)
-    if (!song.tracks.some((t) => t.id === clip.trackId))
+    const pattern = patterns.get(clip.patternId)
+    const section = sections.get(clip.sectionId)
+    if (!trackIds.has(clip.trackId))
       issue(['clips', i, 'trackId'], 'Choose an existing track')
     if (!pattern) issue(['clips', i, 'patternId'], 'Choose an existing pattern')
     if (!section) issue(['clips', i, 'sectionId'], 'Choose an existing section')

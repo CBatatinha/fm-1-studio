@@ -3,6 +3,7 @@ import {
   AudioLines,
   BookOpen,
   CircleHelp,
+  FileMusic,
   Headphones,
   LibraryBig,
   Menu,
@@ -25,6 +26,7 @@ import {
   type Duplicate,
 } from './features/Library'
 import { Studio, type Preferences } from './features/Studio'
+import { MidiImport } from './features/MidiImport'
 import { Chords } from './features/Chords'
 import { Drums } from './features/Drums'
 import { Editor } from './features/Editor'
@@ -33,6 +35,7 @@ import { pitchName } from './music/theory'
 
 const navigation = [
   { id: 'library', name: 'Song Library', icon: LibraryBig },
+  { id: 'midi', name: 'MIDI Import Studio', icon: FileMusic },
   { id: 'studio', name: 'Song Studio', icon: SlidersHorizontal },
   { id: 'chords', name: 'Chord Explorer', icon: Music2 },
   { id: 'drums', name: 'Drum Machine', icon: AudioLines },
@@ -105,6 +108,7 @@ export function App() {
   const [loaded, setLoaded] = useState(false)
   const [page, setPage] = useState<Page>('studio')
   const [id, setId] = useState('after-hours')
+  const [midiFile, setMidiFile] = useState<File>()
   const [dialog, setDialog] = useState<Dialog>()
   const [prefs, setPrefs] = useState(getPrefs)
   const [toast, setToast] = useState('')
@@ -151,16 +155,24 @@ export function App() {
   const update = (fn: (current: LibraryState) => LibraryState) => {
     const latest = fn(dataRef.current)
     dataRef.current = latest
-    setData(latest)
-    saveQueue.current = saveQueue.current
-      .then(() => writeLibrary(latest))
-      .catch(() =>
+    const save = saveQueue.current.then(async () => {
+      try {
+        await writeLibrary(latest)
+        setData(latest)
+        return true
+      } catch {
+        setData(latest)
         setToast(
           'Changes could not be saved. Export a backup before closing this page.',
-        ),
-      )
+        )
+        return false
+      }
+    })
+    saveQueue.current = save.then(() => undefined)
+    return save
   }
   const go = (target: Page) => {
+    if (target !== 'midi') setMidiFile(undefined)
     setPage(target)
     setNavOpen(false)
     window.scrollTo(0, 0)
@@ -169,19 +181,18 @@ export function App() {
     setId(songId)
     go('studio')
   }
-  const saveSong = (song: Song) => {
+  const saveSong = (song: Song) =>
     update((old) => ({
       ...old,
       songs: old.songs.some((s) => s.id === song.id)
         ? old.songs.map((s) => (s.id === song.id ? song : s))
         : [...old.songs, song],
     }))
-  }
-  const importSongs = (
+  const importSongs = async (
     source: { songs: Song[]; progress?: Progress },
     mode: Duplicate,
   ) => {
-    update((old) => {
+    const saved = await update((old) => {
       const songs = [...old.songs],
         progress = { ...old.progress }
       source.songs.forEach((song) => {
@@ -203,11 +214,12 @@ export function App() {
       return { songs, progress }
     })
     setDialog(undefined)
-    setToast(
-      'Imported ' +
-        source.songs.length +
-        (source.songs.length === 1 ? ' song.' : ' songs.'),
-    )
+    if (saved)
+      setToast(
+        'Imported ' +
+          source.songs.length +
+          (source.songs.length === 1 ? ' song.' : ' songs.'),
+      )
     go('library')
   }
   const progress = (
@@ -334,12 +346,27 @@ export function App() {
                 progress(songId, (p) => ({ ...p, favorite: !p.favorite }))
               }
               onImport={() => setDialog({ type: 'import', text: '' })}
+              onMidi={(file) => {
+                setMidiFile(file)
+                go('midi')
+              }}
               onCreate={() => setDialog({ type: 'edit', song: blankSong() })}
               onExport={() =>
                 download('fm-1-library.json', { version: 1, ...data })
               }
               onStatus={setToast}
               onFile={(text) => setDialog({ type: 'import', text })}
+            />
+          ) : page === 'midi' ? (
+            <MidiImport
+              prefs={prefs}
+              songs={data.songs}
+              initialFile={midiFile}
+              onSave={async (song) => {
+                const saved = await saveSong(song)
+                if (saved) setToast('MIDI arrangement saved.')
+                open(song.id)
+              }}
             />
           ) : page === 'chords' ? (
             <Chords prefs={prefs} />
@@ -361,13 +388,13 @@ export function App() {
             <Editor
               initial={dialog.song}
               onCancel={() => setDialog(undefined)}
-              onSave={(value) => {
+              onSave={async (value) => {
                 const editingFromLibrary =
                   page === 'library' &&
                   data.songs.some((song) => song.id === value.id)
-                saveSong(value)
+                const saved = await saveSong(value)
                 setDialog(undefined)
-                setToast('Song saved.')
+                if (saved) setToast('Song saved.')
                 if (!editingFromLibrary) open(value.id)
               }}
             />

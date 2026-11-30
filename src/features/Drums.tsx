@@ -30,13 +30,15 @@ export function DrumGrid({
   onChange,
   bars,
   onBars,
+  timeSignature = [4, 4],
 }: {
   hits: Hit[]
   length: number
   tick: number
-  onChange: (hits: Hit[]) => void
+  onChange?: (hits: Hit[]) => void
   bars?: number
   onBars?: (bars: number) => void
+  timeSignature?: readonly [number, number]
 }) {
   const [steps, setSteps] = useState(16)
   const [page, setPage] = useState(0)
@@ -45,20 +47,28 @@ export function DrumGrid({
   const count = Math.ceil(length / stepTicks)
   const pages = Math.ceil(count / steps)
   const selectedPage = Math.min(page, pages - 1)
+  const stepsPerBeat = 16 / timeSignature[1]
   const active = tick < 0 || tick >= length ? -1 : Math.floor(tick / stepTicks)
   const start = selectedPage * steps
   const columns = Math.min(count - start, steps)
-  const toggle = (voice: Voice, step: number) => {
-    const position = step * stepTicks
-    const old = hits.find((h) => h.voice === voice && h.start === position)
-    let next = hits.filter((h) => h.voice !== voice || h.start !== position)
+  const stepHits = new Map<string, Hit>()
+  for (const hit of hits) {
+    const step = Math.floor(hit.start / stepTicks)
+    if (step < start || step >= start + columns) continue
+    const key = `${hit.voice}:${step}`
+    if (!stepHits.has(key) || hit.start === step * stepTicks)
+      stepHits.set(key, hit)
+  }
+  const toggle = (voice: Voice, step: number, old?: Hit) => {
+    const position = old?.start ?? step * stepTicks
+    let next = old ? hits.filter((hit) => hit !== old) : hits
     if (!old || editing) {
       next = [...next, { voice, start: position, velocity }].sort(
         (a, b) => a.start - b.start,
       )
       void audio.preview([], voice, velocity).catch(() => {})
     }
-    onChange(next)
+    onChange?.(next)
   }
   return (
     <div className="drum-editor">
@@ -99,27 +109,31 @@ export function DrumGrid({
             ))}
           </select>
         </label>
-        <label>
-          Velocity{' '}
-          <input
-            aria-label="Step velocity"
-            type="range"
-            min=".05"
-            max="1"
-            step=".05"
-            value={velocity}
-            onChange={(e) => setVelocity(+e.target.value)}
-          />{' '}
-          <span>{Math.round(100 * velocity)}%</span>
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={editing}
-            onChange={(e) => setEditing(e.target.checked)}
-          />{' '}
-          Paint velocity
-        </label>
+        {onChange && (
+          <>
+            <label>
+              Velocity{' '}
+              <input
+                aria-label="Step velocity"
+                type="range"
+                min=".05"
+                max="1"
+                step=".05"
+                value={velocity}
+                onChange={(e) => setVelocity(+e.target.value)}
+              />{' '}
+              <span>{Math.round(100 * velocity)}%</span>
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={editing}
+                onChange={(e) => setEditing(e.target.checked)}
+              />{' '}
+              Paint velocity
+            </label>
+          </>
+        )}
         {active >= 0 && Math.floor(active / steps) !== selectedPage && (
           <button
             className="button"
@@ -141,9 +155,16 @@ export function DrumGrid({
           {Array.from({ length: columns }, (_, i) => (
             <span
               key={i}
-              className={'step-heading ' + (i % 4 === 0 ? 'beat' : '')}
+              className={
+                'step-heading ' +
+                ((start + i) % stepsPerBeat === 0 ? 'beat' : '')
+              }
             >
-              {beatLabels[i % 4] || (((start + i) / 4) % 4) + 1}
+              {(start + i) % stepsPerBeat === 0
+                ? (((start + i) / stepsPerBeat) % timeSignature[0]) + 1
+                : stepsPerBeat === 4
+                  ? beatLabels[(start + i) % 4]
+                  : '·'}
             </span>
           ))}
           {voices.map((voice, row) => (
@@ -164,18 +185,16 @@ export function DrumGrid({
               </button>
               {Array.from({ length: columns }, (_, i) => {
                 const step = start + i
-                const hit = hits.find(
-                  (h) => h.voice === voice && h.start === step * stepTicks,
-                )
+                const hit = stepHits.get(`${voice}:${step}`)
                 return (
                   <button
                     key={step}
-                    className={`step ${hit ? 'on' : ''} ${i % 4 === 0 ? 'downbeat' : ''} ${step === active ? 'playing-step' : ''}`}
+                    className={`step ${hit ? 'on' : ''} ${(start + i) % stepsPerBeat === 0 ? 'downbeat' : ''} ${step === active ? 'playing-step' : ''}`}
                     aria-pressed={!!hit}
                     aria-label={voice + ' step ' + (step + 1)}
                     title={
                       hit
-                        ? 'Velocity ' + Math.round(hit.velocity * 100) + '%'
+                        ? `Tick ${hit.start} · velocity ${Math.round(hit.velocity * 100)}%`
                         : undefined
                     }
                     style={
@@ -185,7 +204,14 @@ export function DrumGrid({
                           } as React.CSSProperties)
                         : undefined
                     }
-                    onClick={() => toggle(voice, step)}
+                    onClick={() => {
+                      if (onChange) toggle(voice, step, hit)
+                      else if (hit)
+                        void audio
+                          .preview([], voice, hit.velocity)
+                          .catch(() => {})
+                    }}
+                    disabled={!onChange && !hit}
                   />
                 )
               })}
@@ -194,7 +220,9 @@ export function DrumGrid({
         </div>
       </div>
       <p className="muted">
-        Count “1 e &amp; a” across each group of four steps.
+        {onChange && timeSignature[1] === 4
+          ? 'Count “1 e & a” across each group of four steps.'
+          : 'One cell per sixteenth note. Hover a hit to see its exact tick and velocity.'}
       </p>
     </div>
   )

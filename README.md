@@ -13,6 +13,10 @@ npm run dev
 
 Open the Local URL printed by Vite. Press Play or tap a key to unlock audio. Use the Library to create a song, drop a JSON file, paste JSON or import a library backup. Import preview lists matching song IDs and lets you replace the existing entries, keep both, or cancel. Export Library includes songs, favorites and section practice records. Store a copy outside the browser to protect against lost site data.
 
+## Import a MIDI arrangement
+
+Open **Song Library → Import MIDI** to analyze a MIDI file, map parts to five FM-1 channels, audition patterns, and save the conversion directly to your library. See the [MIDI Import Studio guide](docs/midi-import.md) for timing strategies and practice options.
+
 ## Build and test
 
 ```sh
