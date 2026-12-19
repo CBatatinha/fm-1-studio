@@ -1,3 +1,4 @@
+import { recordingGuide } from '../../midi/recording'
 import { useEffect, useMemo, useState } from 'react'
 import { audio } from '../../audio/engine'
 import { Keyboard } from '../../components/Keyboard'
@@ -98,7 +99,11 @@ export function patternEvents(song: Song, pattern: Pattern) {
   if (!track) return []
   return [
     ...pattern.notes,
-    ...pattern.hits.map((hit) => ({ ...hit, duration: 120 })),
+    ...pattern.hits.map((hit) => ({
+      ...hit,
+      duration: hit.gate ?? 120,
+      drumGate: hit.gate !== undefined,
+    })),
   ].map((event) => ({ ...event, track: track.id, role: track.role }))
 }
 
@@ -280,12 +285,16 @@ export function PatternPreview({
       )}
       <p className="muted">
         Recording guide · {Number(song.bpm.toFixed(2))} BPM ·{' '}
-        {Math.ceil(pattern.length / (1920 / plan.division))} steps at 1/
-        {plan.division}.
-        {Math.ceil(pattern.length / (1920 / plan.division)) > plan.stepLimit &&
-          ' Try shorter loops to fit your step limit.'}
-        {events.some((event) => event.start % (1920 / plan.division)) &&
-          ' Some onsets fall between steps. Use a finer grid or record live to keep their timing.'}
+        {
+          recordingGuide(
+            pattern.notes,
+            pattern.hits,
+            bar,
+            pattern.length / bar,
+            plan.division,
+            plan.stepLimit,
+          ).description
+        }
       </p>
       {pattern.notes.length > 0 && (
         <PianoRoll

@@ -45,17 +45,20 @@ describe('MIDI import', () => {
       score.events
         .filter((e) => e.pitch === 43)
         .map((e) => [e.start, e.duration]),
-    ).toEqual([
-      [1861, 59],
-      [1920, 241],
-    ])
+    ).toEqual([[1861, 300]])
+    expect(
+      out
+        .song!.patterns.flatMap((p) => p.notes)
+        .filter((n) => n.pitch === 43)
+        .map((n) => n.duration),
+    ).toEqual([59, 241])
     expect(
       score.events
         .filter((e) => e.voice)
-        .map((e) => [e.voice, e.start, e.velocity]),
+        .map((e) => [e.voice, e.start, e.velocity, e.duration]),
     ).toEqual([
-      ['Kick', 0, 1],
-      ['Closed hat', 33, 64 / 127],
+      ['Kick', 0, 1, 12],
+      ['Closed hat', 33, 64 / 127, 11],
     ])
     expect(out.report.splitSegments).toBe(1)
   })
@@ -268,4 +271,24 @@ describe('MIDI arrangement decisions', () => {
     expect(out.report.octaveNotes).toBe(2)
     expect(source.tracks[0].notes.map((n) => n.pitch)).toEqual([72, 76])
   })
+})
+
+it('suggests a finer, shorter loop within the step limit and keeps quantized gates on grid', () => {
+  const source = parseSource(
+    encode([[on(0, 60, 60), off(0, 60, 60), eot(1800)]], 480, 0),
+    'grid.mid',
+  )
+  const plan = planFor(source, 41, 67)
+  const precise = buildArrangement(source, plan)
+  expect(precise.song!.tracks[0]).toMatchObject({
+    loopBars: 2,
+    sloop: expect.stringContaining('1/32 (64 steps)'),
+  })
+  plan.quantize = 120
+  const quantized = buildArrangement(source, plan)
+  expect(arrangement(quantized.song!).events[0]).toMatchObject({
+    start: 120,
+    duration: 120,
+  })
+  expect(quantized.song!.tracks[0].sloop).toContain('1/16 (64 steps)')
 })

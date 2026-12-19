@@ -9,6 +9,8 @@ export type Event = {
   pitch?: number
   voice?: Voice
   finger?: number
+  tie?: string
+  drumGate?: boolean
 }
 export function swungTick(tick: number, swing: number, limit: number) {
   return Math.min(
@@ -47,7 +49,8 @@ export function arrangement(song: Song) {
         ...hit,
         ...shared,
         start: start + swungTick(hit.start, pattern.swing ?? 0, pattern.length),
-        duration: 120,
+        duration: hit.gate ?? 120,
+        drumGate: hit.gate !== undefined,
       }),
     )
     pattern.chords.forEach((chord) => {
@@ -65,12 +68,29 @@ export function arrangement(song: Song) {
     })
     return [{ ...clip, pattern, track, start }]
   })
+  events.sort((a, b) => a.start - b.start)
+  const ties = new Map<string, Event>()
+  const playbackEvents = events.filter((event) => {
+    if (!event.tie) return true
+    const key = `${event.track}:${event.tie}:${event.pitch}`
+    const previous = ties.get(key)
+    if (
+      previous &&
+      previous.start + previous.duration === event.start &&
+      previous.velocity === event.velocity
+    ) {
+      previous.duration += event.duration
+      return false
+    }
+    ties.set(key, event)
+    return true
+  })
   return {
     bar,
     length,
     sections,
     clips,
-    events: events.sort((a, b) => a.start - b.start),
+    events: playbackEvents,
     chords: chords.sort((a, b) => a.start - b.start),
   }
 }

@@ -26,6 +26,7 @@ export const noteSchema = z.object({
   duration,
   velocity,
   finger: finger.optional(),
+  tie: id.optional(),
 })
 export const chordSchema = z.object({
   symbol: label,
@@ -39,6 +40,7 @@ export const chordSchema = z.object({
 })
 export const hitSchema = z.object({
   voice: z.enum(voices),
+  gate: duration.optional(),
   start: tick,
   velocity,
 })

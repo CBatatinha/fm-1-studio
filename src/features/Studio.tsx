@@ -108,6 +108,18 @@ export function Studio({
   const [selected, setSelected] = useState(song.tracks[0]?.id ?? '')
   const [zoom, setZoom] = useState(1)
   const [octave, setOctave] = useState(0)
+  const [showFullRange, setShowFullRange] = useState(false)
+  const pitchRange = useMemo(
+    () =>
+      score.events.reduce(
+        ([min, max], event) =>
+          event.pitch === undefined
+            ? [min, max]
+            : [Math.min(min, event.pitch), Math.max(max, event.pitch)],
+        [127, 0],
+      ),
+    [score],
+  )
   const [alternate, setAlternate] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => () => audio.stop(), [])
@@ -127,8 +139,12 @@ export function Studio({
     (c) => displayTick >= c.start && displayTick < c.start + c.duration,
   )
   const chord = score.chords[chordIndex]
-  const low = prefs.low + octave * 12
-  const high = prefs.high + octave * 12
+  const low = showFullRange
+    ? Math.min(prefs.low, pitchRange[0])
+    : prefs.low + octave * 12
+  const high = showFullRange
+    ? Math.max(prefs.high, pitchRange[1])
+    : prefs.high + octave * 12
   const alternative = chord && fitVoicing(chord.pitches, low, high, chord.root)
   const chordPitches =
     alternate && alternative ? alternative : (chord?.pitches ?? [])
@@ -465,7 +481,12 @@ export function Studio({
           <i /> {song.difficulty}
         </span>
       </div>
-      {song.uncertainty && <p className="notice">{song.uncertainty}</p>}
+      {song.uncertainty && (
+        <details className="notice">
+          <summary>Arrangement notes</summary>
+          <p style={{ whiteSpace: 'pre-line' }}>{song.uncertainty}</p>
+        </details>
+      )}
       {!score.sections.length ? (
         <div className="empty">
           <Music2 size={32} />
@@ -1069,9 +1090,16 @@ export function Studio({
                 </div>
                 <div className="button-group">
                   <button
+                    className="button"
+                    aria-pressed={showFullRange}
+                    onClick={() => setShowFullRange((shown) => !shown)}
+                  >
+                    Full song range
+                  </button>
+                  <button
                     className="icon-button button"
                     aria-label="Shift keyboard down an octave"
-                    disabled={low < 12}
+                    disabled={showFullRange || low < 12}
                     onClick={() => setOctave((o) => o - 1)}
                   >
                     <Minus size={14} />
@@ -1083,7 +1111,7 @@ export function Studio({
                   <button
                     className="icon-button button"
                     aria-label="Shift keyboard up an octave"
-                    disabled={high > 115}
+                    disabled={showFullRange || high > 115}
                     onClick={() => setOctave((o) => o + 1)}
                   >
                     <Plus size={14} />

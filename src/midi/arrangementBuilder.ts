@@ -11,6 +11,7 @@ import { drumVoice } from './tracks'
 import { adaptChords, fingerMelody, recognizeChords } from './chords'
 import { fitPhrases, simplify } from './practice'
 import { learningSections } from './sections'
+import { recordingGuide } from './recording'
 
 type Note = Pattern['notes'][number]
 type Hit = Pattern['hits'][number]
@@ -197,8 +198,11 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
     hitsByChannel.set(slot, hits)
     for (const note of row.notes) {
       const start = quantize(clock.tick(note.start))
-      const end = Math.max(start + 1, quantize(clock.tick(note.end)))
-      const key = `${slot}:${note.pitch + (isDrum ? 0 : row.octaves * 12)}:${start}:${isDrum ? 0 : end}`
+      const end = Math.max(
+        start + (plan.quantize || 1),
+        quantize(clock.tick(note.end)),
+      )
+      const key = `${slot}:${note.pitch + (isDrum ? 0 : row.octaves * 12)}:${start}:${end}`
       if (plan.deduplicate && exactKeys.has(key)) {
         report.duplicateNotes++
         continue
@@ -213,11 +217,12 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
         drumPitches.add(note.pitch)
         hits.push({
           voice: drumVoice(note.pitch, plan.drumOverrides),
+          gate: end - start,
           start,
           velocity: note.velocity,
         })
         report.drumHits++
-        requiredEnd = Math.max(requiredEnd, start + 1)
+        requiredEnd = Math.max(requiredEnd, end)
       } else {
         const pitch = note.pitch + row.octaves * 12
         if (pitch < 0 || pitch > 127) {
@@ -259,7 +264,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
     }
   if (drumPitches.size)
     changes.push(
-      `Mapped ${drumPitches.size} source drum pitches to studio voices. Drum gate lengths are unavailable in version 1.`,
+      `Mapped ${drumPitches.size} source drum pitches to Studio voices and retained their gate lengths.`,
     )
   if (report.quantizedNotes)
     changes.push(
@@ -290,7 +295,6 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
   const tracks: Song['tracks'] = []
   const signatures = new Map<string, Pattern>()
   const counts = new Map<Channel, number>()
-  const grid = 1920 / plan.division
   for (const [slot, sourceNotes] of [...notesByChannel].sort(
     (a, b) => a[0] - b[0],
   )) {
@@ -332,18 +336,15 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
       changes.push(
         `Merged ${members.map((m) => m.label).join(', ')} on channel ${slot + 1}.`,
       )
-    const suggestionBars = Math.min(
+    const guide = recordingGuide(
+      notes,
+      hits,
+      bar,
       plan.blockBars,
-      Math.max(1, Math.floor((plan.stepLimit * grid) / bar)),
+      plan.division,
+      plan.stepLimit,
     )
-    const steps = Math.ceil((suggestionBars * bar) / grid)
-    const offGrid =
-      notes.some((note) => note.start % grid || note.duration % grid) ||
-      hits.some((hit) => hit.start % grid)
-    if (offGrid || steps > plan.stepLimit)
-      warnings.push(
-        `Channel ${slot + 1} needs a finer grid, a shorter loop or live recording to preserve detail under your ${plan.stepLimit}-step setting.`,
-      )
+    if (guide.live) warnings.push(`${name} · ${guide.description}`)
     tracks.push({
       id: trackId,
       name,
@@ -356,22 +357,25 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
               12,
           ) - 1
         : undefined,
-      loopBars: suggestionBars,
+      loopBars: guide.loopBars,
       quantization: plan.quantize ? `${plan.quantize} ticks` : 'Off',
-      recording: `${role === 'Drums' ? 'Program the percussion hits' : 'Practice and record the written pitches'} at ${Math.round(bpm * 100) / 100} BPM. Build drums and bass first when present, then chords, lead and extra. Record layers in separate passes when they are difficult to play together.`,
-      sloop: `Suggested loop: ${suggestionBars} bar(s), 1/${plan.division} grid, ${steps} steps. ${offGrid ? 'Use live recording or a finer grid for off-grid events.' : 'Step sequencing is an option.'} Confirm available divisions and step limits on your firmware.`,
+      recording: `${role === 'Drums' ? 'Record the percussion part' : 'Practice and record the written pitches'} at ${Math.round(bpm * 100) / 100} BPM. Build drums and bass first when present, then chords, lead and extra. Record layers in separate passes when they are difficult to play together.`,
+      sloop: guide.description,
     })
     const notesAt = new Map<number, Note[]>()
     const hitsAt = new Map<number, Hit[]>()
-    for (const note of notes) {
+    for (const [noteIndex, note] of notes.entries()) {
       let blockIndex = findBlock(note.start)
       const end = note.start + note.duration
+      const first = blocks[blockIndex]
+      const tie =
+        end > first.start + first.length ? `n-${slot}-${noteIndex}` : undefined
       while (blockIndex < blocks.length && blocks[blockIndex].start < end) {
         const block = blocks[blockIndex]
         const start = Math.max(note.start, block.start)
         const duration = Math.min(end, block.start + block.length) - start
         const list = notesAt.get(blockIndex) ?? []
-        list.push({ ...note, start: start - block.start, duration })
+        list.push({ ...note, start: start - block.start, duration, tie })
         notesAt.set(blockIndex, list)
         if (start !== note.start) report.splitSegments++
         blockIndex++
@@ -439,8 +443,8 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
   if (!clips.length)
     errors.push('There are no playable clips after conversion.')
   if (report.splitSegments)
-    warnings.push(
-      `Split sustained notes at ${report.splitSegments} pattern boundaries. Version 1 retriggers these continuations.`,
+    changes.push(
+      `Tied ${report.splitSegments} sustained note continuations across pattern boundaries.`,
     )
   report.retainedNotes -= report.simplifiedNotes
   if (report.octaveNotes)
@@ -457,7 +461,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
     )
   if (report.outsideRange)
     warnings.push(
-      `${report.outsideRange} pitched events fall outside the selected keyboard range. Switch octaves or review Keyboard fit.`,
+      `${report.outsideRange} pitched events fall outside the selected keyboard range. Use Full song range in Studio to see their original pitches.`,
     )
   if (report.chordGroups)
     changes.push(
@@ -506,7 +510,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
       'Imported MIDI. Source transcription accuracy is unverified. Channel roles and recording guidance are suggestions.',
       ...warnings,
       ...changes,
-    ].join(' '),
+    ].join('\n'),
     sources: [
       {
         title: source.filename,

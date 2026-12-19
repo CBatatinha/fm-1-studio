@@ -104,7 +104,11 @@ export class AudioEngine {
           })
     synth.connect(output)
     if (synth instanceof Tone.NoiseSynth)
-      synth.triggerAttackRelease(decay, when, amplitude)
+      synth.triggerAttackRelease(
+        event.drumGate ? Math.min(seconds, decay) : decay,
+        when,
+        amplitude,
+      )
     else
       synth.triggerAttackRelease(
         event.pitch === undefined
