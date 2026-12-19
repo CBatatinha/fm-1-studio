@@ -1,11 +1,13 @@
 import { audio } from '../audio/engine'
 import { isBlack, pitchName } from '../music/theory'
 
+type PlayingTrack = { name: string; color: string }
+
 export function Keyboard({
   low,
   high,
   active = [],
-  upcoming = [],
+  playingTracks,
   chord = [],
   root,
   fingers = {},
@@ -14,7 +16,7 @@ export function Keyboard({
   low: number
   high: number
   active?: number[]
-  upcoming?: number[]
+  playingTracks?: ReadonlyMap<number, readonly PlayingTrack[]>
   chord?: number[]
   root?: number
   fingers?: Record<number, number>
@@ -27,30 +29,38 @@ export function Keyboard({
     return (count / whites.length) * 100
   }
   const key = (p: number, black: boolean) => {
-    const state = active.includes(p)
-      ? 'sounding'
-      : chord.includes(p)
-        ? p % 12 === root
-          ? 'root'
-          : 'tone'
-        : upcoming.includes(p)
-          ? 'upcoming'
+    const tracks = playingTracks?.get(p) ?? []
+    const state = tracks.length
+      ? 'track-sounding'
+      : active.includes(p)
+        ? 'sounding'
+        : chord.includes(p)
+          ? p % 12 === root
+            ? 'root'
+            : 'tone'
           : ''
+    const background =
+      tracks.length > 1
+        ? `linear-gradient(90deg, ${tracks.map(({ color }, i) => `${color} ${(i * 100) / tracks.length}% ${((i + 1) * 100) / tracks.length}%`).join(', ')})`
+        : tracks[0]?.color
     return (
       <button
         key={p}
         type="button"
-        title={pitchName(p)}
+        title={
+          tracks.length
+            ? `${pitchName(p)} · ${tracks.map((track) => track.name).join(', ')}`
+            : pitchName(p)
+        }
         aria-label={pitchName(p)}
         className={`piano-key ${black ? 'black' : 'white'} ${state}`}
-        style={
-          black
-            ? {
-                left: `clamp(3%, ${blackLeft(p)}%, 97%)`,
-                width: `${64 / whites.length}%`,
-              }
-            : undefined
-        }
+        style={{
+          ...(black && {
+            left: `clamp(3%, ${blackLeft(p)}%, 97%)`,
+            width: `${64 / whites.length}%`,
+          }),
+          background,
+        }}
         onClick={() => {
           void audio.preview([p]).catch(() => {})
           onSound?.(p)

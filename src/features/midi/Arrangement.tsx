@@ -210,9 +210,9 @@ export function ArrangementView({
       <details>
         <summary>Suggested Song Mode recording order</summary>
         <ol className="midi-list">
-          {[3, 0, 2, 1, 4]
-            .flatMap((slot) =>
-              song.tracks.filter((track) => track.id === `fm-${slot + 1}`),
+          {(['Drums', 'Bass', 'Chords', 'Lead', 'Arpeggio'] as const)
+            .flatMap((role) =>
+              song.tracks.filter((track) => track.role === role),
             )
             .map((track) => (
               <li key={track.id}>

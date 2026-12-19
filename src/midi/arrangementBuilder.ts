@@ -2,7 +2,6 @@ import { songSchema, type Pattern, type Song } from '../schemas/song'
 import {
   channelColors,
   channelNames,
-  channelRoles,
   type Channel,
   type MidiSource,
   type Plan,
@@ -187,7 +186,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
     }
     const slot = row.channel
     if (row.inferredVoice) changes.push(`Inferred voice: ${row.label}.`)
-    const isDrum = slot === 3
+    const isDrum = plan.channelRoles[slot] === 'Drums'
     if (isDrum !== row.percussion)
       changes.push(
         `${row.label} uses ${isDrum ? 'GM drum mapping' : 'pitched playback'} by channel assignment.`,
@@ -295,12 +294,14 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
   for (const [slot, sourceNotes] of [...notesByChannel].sort(
     (a, b) => a[0] - b[0],
   )) {
+    const role = plan.channelRoles[slot]
+    const name = plan.channelLabels[slot].trim() || channelNames[slot]
     let notes = sourceNotes
     if (plan.mode === 'beginner') {
       notes = simplify(notes, plan)
       report.simplifiedNotes += sourceNotes.length - notes.length
     }
-    if (slot === 2 && plan.voicing !== 'original') {
+    if (role === 'Chords' && plan.voicing !== 'original') {
       const adapted = adaptChords(
         notes,
         plan.voicing,
@@ -345,8 +346,8 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
       )
     tracks.push({
       id: trackId,
-      name: channelNames[slot],
-      role: channelRoles[slot],
+      name,
+      role,
       color: channelColors[slot],
       sound: plan.sounds[slot]?.trim() || undefined,
       octave: notes.length
@@ -357,7 +358,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
         : undefined,
       loopBars: suggestionBars,
       quantization: plan.quantize ? `${plan.quantize} ticks` : 'Off',
-      recording: `${slot === 3 ? 'Program the percussion hits' : 'Practice and record the written pitches'} at ${Math.round(bpm * 100) / 100} BPM. Build drums and bass first when present, then chords, lead and extra. Record layers in separate passes when they are difficult to play together.`,
+      recording: `${role === 'Drums' ? 'Program the percussion hits' : 'Practice and record the written pitches'} at ${Math.round(bpm * 100) / 100} BPM. Build drums and bass first when present, then chords, lead and extra. Record layers in separate passes when they are difficult to play together.`,
       sloop: `Suggested loop: ${suggestionBars} bar(s), 1/${plan.division} grid, ${steps} steps. ${offGrid ? 'Use live recording or a finer grid for off-grid events.' : 'Step sequencing is an option.'} Confirm available divisions and step limits on your firmware.`,
     })
     const notesAt = new Map<number, Note[]>()
@@ -394,7 +395,7 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
           a.duration - b.duration ||
           a.velocity - b.velocity,
       )
-      const notes = slot === 1 ? fingerMelody(rawNotes) : rawNotes
+      const notes = role === 'Lead' ? fingerMelody(rawNotes) : rawNotes
       report.melodyFingerings += notes.filter(
         (note) => note.finger !== undefined,
       ).length
@@ -410,14 +411,14 @@ export function buildArrangement(source: MidiSource, plan: Plan) {
         const number = (counts.get(slot) ?? 0) + 1
         counts.set(slot, number)
         const chords =
-          slot === 2
+          role === 'Chords'
             ? recognizeChords(notes, plan.chordTolerance, plan.key).map(
                 (group) => group.chord,
               )
             : []
         pattern = {
           id: `${trackId}-pattern-${number}`,
-          name: `${channelNames[slot]} ${number}`,
+          name: `${name} ${number}`,
           length: block.length,
           notes,
           hits,

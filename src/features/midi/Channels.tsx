@@ -2,13 +2,19 @@ import { useMemo, useState } from 'react'
 import { Cable, GitMerge, Volume2 } from 'lucide-react'
 import { arrangement } from '../../music/arrangement'
 import { pitchName } from '../../music/theory'
-import { voices, type Song, type Voice } from '../../schemas/song'
+import { roles, voices, type Song, type Voice } from '../../schemas/song'
 import { findDuplicateParts, separateVoices } from '../../midi/inference'
 import { sourceClock } from '../../midi/timing'
-import { classify, drumVoice, trackStats } from '../../midi/tracks'
+import {
+  classify,
+  defaultChannelSounds,
+  drumVoice,
+  trackStats,
+} from '../../midi/tracks'
 import {
   channelColors,
   channelNames,
+  channelRoles,
   type Assignment,
   type Channel,
   type Mapping,
@@ -84,7 +90,11 @@ export function Channels({
   const drumPitches = [
     ...new Set(
       plan.mappings
-        .filter((row) => row.channel === 3)
+        .filter(
+          (row) =>
+            row.channel !== 'exclude' &&
+            plan.channelRoles[row.channel] === 'Drums',
+        )
         .flatMap((row) => row.notes.map((n) => n.pitch)),
     ),
   ].sort((a, b) => a - b)
@@ -94,8 +104,9 @@ export function Channels({
         <div>
           <h2>FM-1 channel mapping</h2>
           <p>
-            Drag a part to a channel or use its destination menu. Multiple parts
-            on one channel are merged.
+            Assign different destinations to keep up to five tracks separate.
+            Any channel can play pitched notes or drums. Parts on the same
+            channel are merged.
           </p>
         </div>
         <button
@@ -117,13 +128,14 @@ export function Channels({
         </button>
       </div>
       <div className="midi-mixer">
-        {channelNames.map((name, index) => {
+        {channelNames.map((defaultName, index) => {
           const slot = index as Channel
           const id = `fm-${index + 1}`
+          const name = plan.channelLabels[slot].trim() || defaultName
           const parts = plan.mappings.filter((row) => row.channel === slot)
           return (
             <article
-              key={name}
+              key={id}
               className="detail-card"
               style={{ borderTopColor: channelColors[slot] }}
               onDragOver={(e) => {
@@ -167,6 +179,60 @@ export function Channels({
                   Solo {name}
                 </button>
               </div>
+              <label className="midi-field">
+                Track name
+                <input
+                  aria-label={`Track name for channel ${index + 1}`}
+                  placeholder={defaultName}
+                  value={plan.channelLabels[slot]}
+                  onChange={(e) =>
+                    update({
+                      channelLabels: plan.channelLabels.map((label, i) =>
+                        i === slot ? e.target.value : label,
+                      ),
+                    })
+                  }
+                />
+              </label>
+              <label className="midi-field">
+                Track role
+                <select
+                  aria-label={`Track role for channel ${index + 1}`}
+                  value={plan.channelRoles[slot]}
+                  onChange={(e) => {
+                    const role = e.target
+                      .value as Song['tracks'][number]['role']
+                    const previousRole = plan.channelRoles[slot]
+                    const previousDefault =
+                      previousRole === channelRoles[slot]
+                        ? defaultName
+                        : previousRole
+                    const newDefault =
+                      role === channelRoles[slot] ? defaultName : role
+                    update({
+                      channelRoles: plan.channelRoles.map((current, i) =>
+                        i === slot ? role : current,
+                      ),
+                      channelLabels: plan.channelLabels.map((label, i) =>
+                        i === slot &&
+                        (!label.trim() || label === previousDefault)
+                          ? newDefault
+                          : label,
+                      ),
+                      sounds: plan.sounds.map((sound, i) =>
+                        i === slot &&
+                        sound === defaultChannelSounds[previousRole]
+                          ? defaultChannelSounds[role]
+                          : sound,
+                      ),
+                    })
+                  }}
+                >
+                  {roles.map((role) => (
+                    <option key={role}>{role}</option>
+                  ))}
+                </select>
+              </label>
               <label className="midi-field">
                 Sound recommendation
                 <input
@@ -235,7 +301,7 @@ export function Channels({
                     >
                       {channelNames.map((name, i) => (
                         <option key={name} value={i}>
-                          {i + 1} · {name}
+                          {i + 1} · {plan.channelLabels[i].trim() || name}
                         </option>
                       ))}
                       <option value="exclude">Exclude</option>
@@ -245,7 +311,10 @@ export function Channels({
                     <select
                       aria-label={'Octave shift for ' + row.label}
                       value={row.octaves}
-                      disabled={row.channel === 3 || row.channel === 'exclude'}
+                      disabled={
+                        row.channel === 'exclude' ||
+                        plan.channelRoles[row.channel] === 'Drums'
+                      }
                       onChange={(e) =>
                         change(row.id, { octaves: +e.target.value })
                       }

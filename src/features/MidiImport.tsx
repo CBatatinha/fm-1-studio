@@ -159,6 +159,7 @@ export function MidiImport({
             'folder',
             'key',
             'sounds',
+            'channelLabels',
             'sectionNames',
             'clipEdits',
             'stepLimit',

@@ -643,7 +643,7 @@ main {
   text-overflow: ellipsis;
 }
 .track-name i,
-.keyboard-legend i {
+.live-tracks i {
   width: 7px;
   height: 7px;
   flex: none;
@@ -878,11 +878,6 @@ main {
   color: #30263b;
   box-shadow: inset 0 -4px #927bb1;
 }
-.piano-key.upcoming {
-  background: #b1c9c0;
-  color: #273934;
-  box-shadow: inset 0 -4px #799b8d;
-}
 .piano-key.sounding,
 .piano-key:active {
   background: #ffc89c;
@@ -892,30 +887,50 @@ main {
 .piano-key:hover {
   filter: brightness(0.92);
 }
-.keyboard-legend {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-  font-size: 0.69rem;
-  color: #c3bab6;
-  margin-top: 8px;
+.piano-key.track-sounding {
+  color: #fff;
+  box-shadow: inset 0 -4px #26212755;
 }
-.keyboard-legend span {
+.piano-key.track-sounding span {
+  padding: 2px;
+  border-radius: 3px;
+  background: #20191cd9;
+}
+.ruler button[aria-current='true'] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: #ffd4be;
+}
+.track-info.track-sounding {
+  box-shadow: inset 3px 0 var(--track);
+}
+.live-tracks {
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+.live-tracks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+}
+.live-tracks li {
   display: flex;
   align-items: center;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
 }
-.root-dot {
-  --track: #eda477;
-}
-.tone-dot {
-  --track: #c8b4e9;
-}
-.upcoming-dot {
-  --track: #a6c6b9;
-}
-.active-dot {
-  --track: #ffd0a2;
+.live-tracks li[data-sounding='true'] {
+  background: color-mix(in srgb, var(--track) 17%, var(--panel));
+  border-color: var(--track);
+  color: #f3e6dd;
 }
 .teaching,
 .view-content {

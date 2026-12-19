@@ -1,6 +1,14 @@
 import type { Voice } from '../schemas/song'
 import { initialMeter } from './parser'
-import type { Channel, MidiNote, MidiSource, Plan, SourceTrack } from './types'
+import {
+  channelNames,
+  channelRoles,
+  type Channel,
+  type MidiNote,
+  type MidiSource,
+  type Plan,
+  type SourceTrack,
+} from './types'
 
 const drumMap: Partial<Record<number, Voice>> = {
   35: 'Kick',
@@ -138,6 +146,17 @@ export function classify(
   }
 }
 
+export const defaultChannelSounds: Record<
+  Plan['channelRoles'][number],
+  string
+> = {
+  Bass: 'Rounded bass with fast attack and short release',
+  Lead: 'Bright lead with light vibrato',
+  Chords: 'Warm polyphonic organ with a clean attack',
+  Drums: 'Dry electronic kick, snare and hats',
+  Arpeggio: 'Short pluck with a gentle filter envelope',
+}
+
 export function planFor(source: MidiSource, low: number, high: number): Plan {
   const meter = initialMeter(source)
   const denominator = [2, 4, 8, 16].includes(meter[1])
@@ -176,13 +195,9 @@ export function planFor(source: MidiSource, low: number, high: number): Plan {
           octaves: 0,
         }
       }),
-    sounds: [
-      'Rounded bass with fast attack and short release',
-      'Bright lead with light vibrato',
-      'Warm polyphonic organ with a clean attack',
-      'Dry electronic kick, snare and hats',
-      'Short pluck with a gentle filter envelope',
-    ],
+    channelLabels: channelNames,
+    channelRoles,
+    sounds: channelRoles.map((role) => defaultChannelSounds[role]),
     drumOverrides: {},
     quantize: 0,
     deduplicate: false,

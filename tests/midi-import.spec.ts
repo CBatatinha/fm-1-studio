@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { fixture } from './midi-fixture'
+import { encode, eot, fixture, off, on } from './midi-fixture'
 
 test('convert a MIDI offline, review changes, export valid JSON and save', async ({
   page,
@@ -160,4 +160,54 @@ test('offer alternatives and preserve the existing library ID on replacement', a
   await expect(
     page.getByRole('button', { name: 'The Look', exact: true }),
   ).toBeVisible()
+})
+
+test('export five independent pitched tracks, including channel four', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('button', { name: 'MIDI Import Studio' })
+    .click()
+  const midi = encode(
+    Array.from({ length: 5 }, (_, i) => [
+      { type: 'trackName', deltaTime: 0, text: `Source ${i + 1}` },
+      on(i, 60 + i),
+      off(i, 60 + i, 480),
+      eot(),
+    ]),
+    480,
+  )
+  await page.getByLabel('MIDI file', { exact: true }).setInputFiles({
+    name: 'five-pitched.mid',
+    mimeType: 'audio/midi',
+    buffer: Buffer.from(midi),
+  })
+  await page.getByRole('button', { name: 'Channels', exact: true }).click()
+  await page
+    .getByRole('combobox', { name: 'Track role for channel 4' })
+    .selectOption('Lead')
+  await page
+    .getByRole('textbox', { name: 'Track name for channel 4' })
+    .fill('Second synth')
+  for (let i = 0; i < 5; i++) {
+    await page
+      .getByRole('combobox', { name: `Destination for Source ${i + 1}` })
+      .selectOption(String(i))
+  }
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await page.getByRole('button', { name: 'Preview JSON' }).click()
+  const song = JSON.parse((await page.locator('.midi-json').textContent())!)
+  expect(song.tracks).toHaveLength(5)
+  expect(song.tracks[3]).toMatchObject({
+    name: 'Second synth',
+    role: 'Lead',
+    sound: 'Bright lead with light vibrato',
+  })
+  expect(
+    song.patterns.flatMap((p: { notes: { pitch: number }[] }) =>
+      p.notes.map((n) => n.pitch),
+    ),
+  ).toEqual([60, 61, 62, 63, 64])
 })

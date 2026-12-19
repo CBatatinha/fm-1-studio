@@ -26,7 +26,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { audio } from '../audio/engine'
-import { arrangement } from '../music/arrangement'
+import { arrangement, type Event } from '../music/arrangement'
 import { fitVoicing, pitchName } from '../music/theory'
 import type { Song } from '../schemas/song'
 import { Keyboard } from '../components/Keyboard'
@@ -78,6 +78,20 @@ export function Studio({
   onSave: (song: Song) => void
 }) {
   const score = useMemo(() => arrangement(song), [song])
+  const chordEvents = useMemo<Event[]>(
+    () =>
+      score.chords.flatMap((chord) =>
+        chord.pitches.map((pitch) => ({
+          pitch,
+          start: chord.start,
+          duration: chord.duration,
+          velocity: 0.7,
+          track: chord.track,
+          role: 'Chords',
+        })),
+      ),
+    [score],
+  )
   const [mode, setMode] = useState<keyof typeof modeIcons>('Learn')
   const [tab, setTab] = useState<Tab>('Arrangement')
   const [mix, setMix] = useState<Mix>({})
@@ -113,7 +127,6 @@ export function Studio({
     (c) => displayTick >= c.start && displayTick < c.start + c.duration,
   )
   const chord = score.chords[chordIndex]
-  const nextChord = score.chords[chordIndex + 1]
   const low = prefs.low + octave * 12
   const high = prefs.high + octave * 12
   const alternative = chord && fitVoicing(chord.pitches, low, high, chord.root)
@@ -142,34 +155,46 @@ export function Studio({
       )
     : {}
   const outOfRange = chord?.pitches.filter((p) => p < low || p > high) ?? []
-  const audible = (id: string) =>
-    !mix[id]?.muted &&
-    (!Object.values(mix).some((m) => m.solo) || mix[id]?.solo)
-  const active =
-    playing && tick >= 0 && chordPlayback.current
-      ? chord && audible(chord.track)
-        ? chord.pitches
-        : []
-      : playing && tick >= 0
-        ? score.events
-            .filter(
-              (e) =>
-                e.pitch !== undefined &&
-                audible(e.track) &&
-                e.start <= tick &&
-                e.start + e.duration > tick,
-            )
-            .map((e) => e.pitch!)
-        : []
+  const hasSolo = Object.values(mix).some((track) => track.solo)
+  const audible = (id: string) => {
+    const state = mix[id] ?? defaultMix
+    return !state.muted && state.volume > 0 && (!hasSolo || state.solo)
+  }
+  const soundingByTrack = new Map<string, Set<string>>()
+  const playingTracks = new Map<number, Song['tracks']>()
+  if (playing && tick >= 0) {
+    const pitchesByTrack = new Map<string, Set<number>>()
+    for (const event of chordPlayback.current ? chordEvents : score.events) {
+      if (event.start > tick) break
+      if (
+        event.velocity === 0 ||
+        event.start + event.duration <= tick ||
+        !audible(event.track)
+      )
+        continue
+      const names = soundingByTrack.get(event.track) ?? new Set<string>()
+      names.add(
+        event.pitch !== undefined
+          ? pitchName(event.pitch)
+          : (event.voice ?? ''),
+      )
+      soundingByTrack.set(event.track, names)
+      if (event.pitch === undefined) continue
+      const pitches = pitchesByTrack.get(event.track) ?? new Set<number>()
+      pitches.add(event.pitch)
+      pitchesByTrack.set(event.track, pitches)
+    }
+    for (const track of song.tracks) {
+      for (const pitch of pitchesByTrack.get(track.id) ?? []) {
+        const tracks = playingTracks.get(pitch) ?? []
+        tracks.push(track)
+        playingTracks.set(pitch, tracks)
+      }
+    }
+  }
   const selectedEvents = score.events.filter(
     (e) => e.track === selected && e.pitch !== undefined,
   )
-  const upcomingEvent = selectedEvents.find((e) => e.start > displayTick)
-  const upcoming = upcomingEvent
-    ? selectedEvents
-        .filter((e) => e.start === upcomingEvent.start)
-        .map((e) => e.pitch!)
-    : []
   const bpm = (song.bpm * tempo) / 100
   const beatTicks = 1920 / song.timeSignature[1]
   const bar = Math.floor(displayTick / score.bar)
@@ -202,18 +227,7 @@ export function Studio({
     updateTick(playFrom)
     void audio
       .play({
-        events: chordsOnly
-          ? score.chords.flatMap((c) =>
-              c.pitches.map((pitch) => ({
-                pitch,
-                start: c.start,
-                duration: c.duration,
-                velocity: 0.7,
-                track: c.track,
-                role: 'Chords',
-              })),
-            )
-          : score.events,
+        events: chordsOnly ? chordEvents : score.events,
         bpm: (song.bpm * speed) / 100,
         start: begin,
         position: playFrom,
@@ -666,6 +680,7 @@ export function Studio({
                         <button
                           key={i}
                           aria-label={'Loop bar ' + (i + 1)}
+                          aria-current={i === bar ? 'true' : undefined}
                           className={barLoop === i ? 'enabled' : ''}
                           onClick={() => chooseBar(i)}
                         >
@@ -681,7 +696,10 @@ export function Studio({
                         <div
                           className={
                             'track-label track-info ' +
-                            (selected === track.id ? 'selected-track' : '')
+                            (selected === track.id ? 'selected-track' : '') +
+                            (soundingByTrack.has(track.id)
+                              ? ' track-sounding'
+                              : '')
                           }
                           style={
                             { '--track': track.color } as React.CSSProperties
@@ -1104,25 +1122,41 @@ export function Studio({
               <Keyboard
                 low={low}
                 high={high}
-                active={active}
-                upcoming={mode === 'Practice' ? upcoming : nextChord?.pitches}
-                chord={chordPitches}
+                playingTracks={playingTracks}
+                chord={playing ? [] : chordPitches}
                 root={chord?.root}
-                fingers={fingers}
+                fingers={
+                  playing
+                    ? Object.fromEntries(
+                        Object.entries(fingers).filter(([pitch]) =>
+                          playingTracks.has(+pitch),
+                        ),
+                      )
+                    : fingers
+                }
               />
-              <div className="keyboard-legend">
-                <span>
-                  <i className="root-dot" /> Chord root
-                </span>
-                <span>
-                  <i className="tone-dot" /> Chord tones
-                </span>
-                <span>
-                  <i className="upcoming-dot" /> Upcoming
-                </span>
-                <span>
-                  <i className="active-dot" /> Playing
-                </span>
+              <div className="live-tracks">
+                <strong>
+                  {tick < 0 ? 'Count-in' : `Bar ${bar + 1} · Beat ${beat + 1}`}
+                </strong>
+                <ul aria-label="Keyboard track colors">
+                  {song.tracks.map((track) => {
+                    const notes = soundingByTrack.get(track.id)
+                    return (
+                      <li
+                        key={track.id}
+                        data-sounding={!!notes}
+                        style={
+                          { '--track': track.color } as React.CSSProperties
+                        }
+                      >
+                        <i aria-hidden="true" />
+                        <span>{track.name}</span>
+                        {notes && <small>{[...notes].join(' · ')}</small>}
+                      </li>
+                    )
+                  })}
+                </ul>
               </div>
             </section>
           )}

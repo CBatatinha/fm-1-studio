@@ -83,6 +83,8 @@ export type Plan = {
   blockBars: number
   structure: 'full' | 'learning'
   mappings: readonly Mapping[]
+  channelRoles: readonly Song['tracks'][number]['role'][]
+  channelLabels: readonly string[]
   sounds: readonly string[]
   drumOverrides: Readonly<Partial<Record<number, Voice>>>
   quantize: number

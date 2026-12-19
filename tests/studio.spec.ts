@@ -206,3 +206,63 @@ test('hide drafts by default and filter saved organization labels', async ({
     library.getByRole('button', { name: 'After Hours', exact: true }),
   ).toBeVisible()
 })
+
+test('show only sounding notes with separate track colors and identify the live bar', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await nav(page, 'Song Library').click()
+  await page.getByRole('button', { name: 'Import songs', exact: true }).click()
+  const tracks = [
+    { id: 'green', name: 'Green synth', role: 'Bass', color: '#70c6a0' },
+    { id: 'purple', name: 'Purple synth', role: 'Lead', color: '#ac90ed' },
+  ]
+  await page.getByRole('textbox', { name: 'Or paste JSON' }).fill(
+    JSON.stringify({
+      ...demo,
+      id: 'live-colors',
+      title: 'Live colors',
+      bpm: 30,
+      timeSignature: [1, 4],
+      sections: [{ id: 'live', name: 'Live bar', bars: 2 }],
+      tracks,
+      patterns: tracks.map(({ id }, i) => ({
+        id,
+        name: id,
+        length: 960,
+        hits: [],
+        chords: [],
+        notes: [
+          { pitch: 60, start: 0, duration: 480, velocity: 0.8 },
+          { pitch: 62 + i * 2, start: 480, duration: 480, velocity: 0.8 },
+        ],
+      })),
+      clips: tracks.map(({ id }) => ({
+        trackId: id,
+        patternId: id,
+        sectionId: 'live',
+        start: 0,
+      })),
+    }),
+  )
+  await page.getByRole('button', { name: 'Preview import' }).click()
+  await page.getByRole('button', { name: 'Import 1 song', exact: true }).click()
+  await page.getByRole('button', { name: 'Live colors', exact: true }).click()
+  const key = page.getByRole('button', { name: 'C4', exact: true })
+  const future = page.getByRole('button', { name: 'D4', exact: true })
+  await expect(future).not.toHaveClass(/upcoming/)
+  await page.getByRole('button', { name: 'Loop bar 1', exact: true }).click()
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(key).toHaveAttribute('title', 'C4 · Green synth, Purple synth')
+  await expect(key).toHaveCSS('background-image', /linear-gradient/)
+  await expect(future).not.toHaveClass(/sounding|upcoming/)
+  await page.getByRole('button', { name: 'Mute Purple synth' }).click()
+  await expect(key).toHaveAttribute('title', 'C4 · Green synth')
+  await expect(key).toHaveCSS('background-color', 'rgb(112, 198, 160)')
+  await page.getByRole('button', { name: 'Loop bar 2', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: 'Loop bar 2', exact: true }),
+  ).toHaveAttribute('aria-current', 'true')
+  await expect(future).toHaveAttribute('title', 'D4 · Green synth')
+  await expect(key).not.toHaveClass(/sounding/)
+})
